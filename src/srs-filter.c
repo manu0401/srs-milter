@@ -121,8 +121,10 @@ int is_local_addr(const char *addr) {
   if (!CONFIG_domains)
     return 0;
 
-  dom  = strrchr(addr, '@')+1;
-  if (!dom)
+  dom = strrchr(addr, '@');
+  if (dom)
+    dom++;
+  ese
     dom = addr;
 
   for (i = 0; CONFIG_domains[i]; i++) {
